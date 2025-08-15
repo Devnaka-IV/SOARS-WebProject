@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Comment Form</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+
+
+    </video>
+
+
+    <div class="wrapper">
+        <form method="post" id="commentForm" action="{% url 'CommentForm' %}" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+
+
+            <h1>Comment Form</h1>
+
+
+            <strong>Please fill out the form below to add comment</strong>
+
+
+            <div class="input-box">
+                <input type="text" name="trail_name" placeholder="Trail Name">
+            </div>
+
+
+            <label for="Comment_text">Comment Text :</label>
+
+            <br>
+
+            <textarea id="Comment_text" name="Comment_text" required rows="7" cols="30"
+                placeholder="Type your comment here"></textarea> <br><br>
+
+            <button type="submit" class="btn">Submit</button>
+
+    </div>
+
+    </form>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+
+
+</body>
+
+<script>
+    document.querySelector("#commentForm").addEventListener("submit", function (e) {
+        const trailName = document.querySelector("input[name='trial_name']").value.trim();
+        if (trailName.length < 3) {
+            e.preventDefault();
+            alert("Trail name must be at least 3 characters long.");
+        }
+    });
+
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+    const day = String(now.getDate()).padStart(2, '0');
+
+    const formattedDate = `${year}-${month}-${day}`;
+    document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+</script>
+
+
+</html>

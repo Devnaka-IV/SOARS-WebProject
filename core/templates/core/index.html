@@ -1,0 +1,97 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Biking and Hiking Trail</title>
+    <link rel="stylesheet" href="{% static 'core/chikne.css' %}" type="text/css">
+    <script src="https://kit.fontawesome.com/008f19085a.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/4763825-uhd_3840_2160_24fps.mp4' %}" type="video/mp4">
+        Your browser does not support HTML5 video.
+
+    </video>
+
+    <div class="box">
+
+        <div class="center">
+
+            <h1>Biking and Hiking Trail</h1>
+            <p>Discover walking, hiking, and biking trails near you with ease. <br>Our platform allows you to search and
+                explore trails without the need to create an account or sign in. <br>Just type, click, and go - It's
+                that simple!</p>
+            <br><a href="{% url 'trail_search' %}">
+
+                <button>Search Trails</button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="top-right-buttons">
+
+        <a href="{% url 'login' %}">
+
+            <i class="fa-regular fa-circle-user" title="Login"></i>
+
+        </a>
+
+    </div>
+
+    <div class="top-left-buttons">
+
+        <a href="{% url 'Adminlogin' %}">
+
+            <i class="fa-solid fa-user-tie" title="Admin"> Admin</i>
+
+        </a>
+
+
+
+
+    </div>
+
+
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+
+    </div>
+
+    <script>
+
+    const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(now.getDate()).padStart(2, '0');
+
+        const formattedDate = `${year}-${month}-${day}`;
+        document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile Form</title>
+    <link rel="stylesheet" href="{% static 'core/chikne.css' %}" type="text/css">
+    <script src="https://kit.fontawesome.com/008f19085a.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+    </video>
+
+    <div class="wrapper">
+        
+        <form id="UserProfileForm" method="post" onsubmit="return validateForm()">
+            {% csrf_token %}
+            <h1>User Profile Form</h1>
+
+            <h4>Upload Your Profile Picture</h4>
+            <div class="input-box">
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="screenName" name="screenName" placeholder="Enter your screen name" id="name">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="location" name="location" placeholder="Enter location" id="loc">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="bio" name="bio" placeholder="Enter your bio here" id="bio">
+            </div>
+
+            <div class="input-box">
+                <label for="act">Activity preference: </label>
+                <select name="activityPreference" id="act">
+                    <option value="">---Select---</option>
+                    <option value="Hk">Hiking</option>
+                    <option value="Bk">Biking</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="diff">Preferred Difficulty Level</label>
+                <select name="difficulty" id="diff">
+                    <option value="">---Select---</option>
+                    <option value="beg">Beginner</option>
+                    <option value="int">Intermediate</option>
+                    <option value="adv">Advanced</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="fav">Favourite Trail Type</label>
+                <select name="trailType" id="fav">
+                    <option value="">---Select---</option>
+                    <option value="loop">Loop</option>
+                    <option value="o & b">Out & Back</option>
+                    <option value="p-to-p">Point-to-Point</option>
+                </select>
+            </div>
+
+            <button type="reset" class="btn">Reset</button>
+            <br><br>
+            <button type="submit" class="btn">Submit</button>
+            <br><br>
+
+            
+            <br><br>
+            <a href="{% url 'index' %}">
+                <button type="button" class="btn">Log Off</button>
+            </a>
+        </form>
+    </div>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const loc = document.getElementById('loc').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+            const act = document.getElementById('act').value;
+            const diff = document.getElementById('diff').value;
+            const fav = document.getElementById('fav').value;
+
+            if (!name) {
+                alert("Please enter your screen name.");
+                return false;
+            }
+            if (!loc) {
+                alert("Please enter your location.");
+                return false;
+            }
+            if (!bio) {
+                alert("Please enter your bio.");
+                return false;
+            }
+            if (!act) {
+                alert("Please select an activity preference.");
+                return false;
+            }
+            if (!diff) {
+                alert("Please select a difficulty level.");
+                return false;
+            }
+            if (!fav) {
+                alert("Please select your favourite trail type.");
+                return false;
+            }
+            return true;
+        }
+
+        
+    const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(now.getDate()).padStart(2, '0');
+
+        const formattedDate = `${year}-${month}-${day}`;
+        document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+
+
+    </script>
+</body>
+
+</html>

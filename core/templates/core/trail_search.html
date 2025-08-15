@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trail Search & Filtering Form</title>
+    <link rel="stylesheet" href="{% static 'core/chikne.css' %}" type="text/css">
+    <script src="https://kit.fontawesome.com/008f19085a.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+    <script src="{% static 'core/script.js' %}" defer></script>
+</head>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("trail_search");
+
+        if (form) {
+            console.log("Form found");
+
+            form.addEventListener("submit", function (event) {
+
+
+                const trailName = document.getElementById("name").value.trim();
+                const location = document.getElementById("location").value.trim();
+                const difficulty = document.getElementById("difficulty").value;
+                const trailType = document.getElementById("trailType").value;
+                const distanceMin = document.getElementById("distanceMin").value;
+                const distanceMax = document.getElementById("distanceMax").value;
+
+                console.log("Input values:", { trailName, location, distanceMin, distanceMax });
+
+                const namePattern = /^[a-zA-Z0-9\s\-]+$/;
+
+                let errors = [];
+
+                if (
+                    !trailName &&
+                    !location &&
+                    !difficulty &&
+                    !trailType &&
+                    !distanceMin &&
+                    !distanceMax
+                ) {
+                    errors.push("Please fill in at least one search field.");
+                }
+
+                if (trailName && !namePattern.test(trailName)) {
+                    errors.push("Trail Name may only contain letters, numbers, spaces, and hyphens.");
+                }
+
+                if (location && !namePattern.test(location)) {
+                    errors.push("Location may only contain letters, numbers, spaces, and hyphens.");
+                }
+
+                if (distanceMin && isNaN(distanceMin)) {
+                    errors.push("Minimum distance must be a number.");
+                }
+
+                if (distanceMax && isNaN(distanceMax)) {
+                    errors.push("Maximum distance must be a number.");
+                }
+
+                if (distanceMin && distanceMax && parseFloat(distanceMin) > parseFloat(distanceMax)) {
+                    errors.push("Minimum distance cannot be greater than maximum distance.");
+                }
+
+                if (errors.length > 0) {
+                    event.preventDefault();
+
+                    const errorBox = document.getElementById("form-errors");
+                    if (errorBox) {
+                        errorBox.innerHTML = `<ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`;
+                        errorBox.style.display = 'block';
+                        errorBox.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        alert("Please fix up the following errors:\n\n" + errors.join("\n"));
+                    }
+
+                    console.warn("Form blocked due to validation errors.");
+                } else {
+                    console.log("Validation is passed ✅");
+                }
+            });
+        } else {
+            console.error("Form not found ❌");
+        }
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(now.getDate()).padStart(2, '0');
+
+        const formattedDate = `${year}-${month}-${day}`;
+        document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+    });
+
+</script>
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="wrapper">
+        <form id="trail_search" method="get" action="{% url 'trail_search' %}">
+            <h1>Trail Search & Filtering Form</h1>
+
+            <div class="input-box">
+                <input id="location" type="text" name="location" placeholder="Enter location">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="input-box">
+                <input id="name" type="text" name="name" placeholder="Enter Trail Name">
+                <i class="fa-solid fa-road"></i>
+            </div>
+
+            <div class="input-box">
+                <label>Distance Range</label>
+                <div class="range-inputs">
+                    <input id="distanceMin" type="number" name="distanceMin" placeholder="Min" min="0">
+                    <input id="distanceMax" type="number" name="distanceMax" placeholder="Max" min="0">
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Difficulty Level</label>
+                <select name="difficulty" id="difficulty">
+                    <option value="">Any</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label>Trail Type</label>
+                <select name="trailType" id="trailType">
+                    <option value="">Any</option>
+                    <option value="Loop">Loop</option>
+                    <option value="Out & Back">Out & Back</option>
+                    <option value="Point-to-Point">Point to Point</option>
+                </select>
+            </div>
+
+            
+
+            <div id="form-errors" class="error-box"></div>
+
+
+            <button type="submit" class="btn">Search Trails</button>
+        </form>
+    </div>
+
+    
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+</body>
+
+</html>

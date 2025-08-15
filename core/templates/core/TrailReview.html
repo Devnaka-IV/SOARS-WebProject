@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        Trail Review
+    </title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+</head>
+
+<header>
+</header>
+
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+
+
+    </video>
+
+
+
+    <div class="wrapper">
+
+        <form method="POST" onsubmit="return validateTrailForm();">
+            {% csrf_token %}
+
+            <h1>Trail Review</h1>
+
+            <div class="input-box">
+                <input type="text" name="trail_name" id="trail_name" placeholder="Trail Name" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="rating" id="rating" placeholder="Insert Rating 1 to 5" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="feedback" id="feedback" placeholder="Give us a Feedback" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+
+            <button type="submit" class="btn">Submit</button>
+
+            <br>
+
+            <br>
+
+
+
+
+        </form>
+
+        <a href="{% url 'index' %}">
+            <button type="submit" class="btn">Log Off</button>
+        </a>
+
+        
+    </div>
+
+
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+
+
+</body>
+
+<script>
+    function validateTrailForm() {
+        var trailName = document.getElementById("trailName").value.trim();
+        var rating = document.getElementById("rating").value.trim();
+        var feedback = document.getElementById("feedback").value.trim();
+
+        if (trailName == "") {
+            alert("Please enter the Trail Name.");
+            document.getElementById("trailName").focus();
+            return false;
+        }
+
+        var ratingNumber = parseInt(rating);
+        if (rating === "" || isNaN(rating) || rating < 1 || rating > 5) {
+            alert("Please enter a rating between 1 to 5.");
+            document.getElementById("rating").focus();
+            return false;
+        }
+
+        var ratingNumber = parseInt(rating);
+        if (isNaN(ratingNumber) || ratingNumber < 1 || ratingNumber > 5) {
+            alert("Rating must be a  number between 1 and 5.");
+            document.getElementById("rating").focus();
+            return false;
+        }
+
+        if (feedback === "") {
+            alert("Please enter your feedback.");
+            document.getElementById("feedback").focus();
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</html>

@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Reported Content Review Form</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="wrapper">
+        <h1>Reported Content Review Form</h1>
+        <strong>Please fill out the form below for reporting content.</strong>
+
+        <form method="POST" action="{% url 'ReportedContentReviewForm' %}">
+            {% csrf_token %}
+            
+            <div class="input-box">
+                <label for="content_type">Choose the content type:</label>
+                <select id="content_type" name="content_type" required>
+                    <option value="">--Select--</option>
+                    <option value="Trail">Trail</option>
+                    <option value="Review">Review</option>
+                    <option value="Comment">Comment</option>
+                    <option value="User Profile">User Profile</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="content_id" placeholder="Reported Content ID or URL..." required>
+            </div>
+
+            <div class="input-box">
+                <label for="reason">Choose the reason for report:</label>
+                <select id="reason" name="reason" required>
+                    <option value="">--Select--</option>
+                    <option value="Inappropriate Content">Inappropriate Content</option>
+                    <option value="Spam">Spam</option>
+                    <option value="Off-topic">Off-topic</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="decision">Admin Decision:</label>
+                <select id="decision" name="decision" required>
+                    <option value="">--Select--</option>
+                    <option value="Remove">Remove</option>
+                    <option value="Retain">Retain</option>
+                    <option value="No Action">No Action Required</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="notes">Additional Notes:</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
+
+    <div class="bottom-left-buttons">
+        <div id="serverDate">Server date: {% now "Y-m-d H:i:s" %}</div>
+        <a href="{% url 'AdminRelatedForms' %}">Return to Admin Dashboard</a>
+        <br>
+        <a href="{% url 'index' %}">S O A R S</a>
+    </div>
+</body>
+</html>

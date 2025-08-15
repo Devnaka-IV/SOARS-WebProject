@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Related Information</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    
+</head>
+
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/2266-157183287.mp4' %}" type="video/mp4">
+
+
+    </video>
+
+
+    <div class="wrapper">
+
+
+        <h1>Admin Related Information</h1>
+
+        <a href="{% url 'AdminTrailApprovalForms' %}">
+            <button type="submit" class="btn">Admin Trail Approval Form</button>
+        </a>
+
+        <br>
+        <br>
+
+        <a href="{% url 'UserManagementApprovalForm' %}">
+            <button type="submit" class="btn">User Management Approval Form</button>
+        </a>
+
+        <br>
+        <br>
+
+        <a href="{% url 'ReportedContentReviewForm' %}">
+            <button type="submit" class="btn">Reported Content Review Form</button>
+        </a>
+
+        <br>
+        <br>
+
+        <button type="submit" class="btn">Log Off</button>
+
+    </div>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+    
+
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trail Submission Form</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    <link rel="icon" href="'{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+    </video>
+
+    <form method="post" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <div class="wrapper">
+
+            <h1>Trail Submission Form</h1>
+
+            <div class="input-box">
+                <input type="text" id="trailName" name="trailName" placeholder="Enter Trail Name">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="location" name="location" placeholder="Enter Location">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="gps" name="gps" placeholder="Enter GPS Coordinates (e.g. 12.34, -56.78)">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="startEnd" name="startEnd" placeholder="Enter Trail Start / End Point">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="distance" name="distance" placeholder="Enter Total Distance (km)">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="elevation" name="elevation" placeholder="Enter Elevation Gain (m)">
+            </div>
+
+            <div class="input-box">
+                <label for="difficulty">Difficulty Level:</label>
+                <select id="difficulty" name="difficulty">
+                    <option value="">--Select--</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="trailType">Trail Type:</label>
+                <select id="trailType" name="trailType">
+                    <option value="">--Select--</option>
+                    <option value="Loop">Loop</option>
+                    <option value="Out & Back">Out & Back</option>
+                    <option value="Point-to-Point">Point-to-Point</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="estimatedTime" name="estimatedTime" placeholder="Estimated Time (hours)">
+            </div>
+
+            <div class="input-box">
+                <label for="conditions">Trail Conditions:</label>
+                <select id="conditions" name="conditions" multiple>
+                    <option value="Muddy">Muddy</option>
+                    <option value="Rocky">Rocky</option>
+                    <option value="Icy">Icy</option>
+                    <option value="Snowy">Snowy</option>
+                    <option value="Dry">Dry</option>
+                    <option value="Wet">Wet</option>
+                    <option value="Hilly">Hilly</option>
+                    <option value="Steep">Steep</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label for="accessibility">Accessibility:</label>
+                <select id="accessibility" name="accessibility" multiple>
+                    <option value="Wheelchair Accessible">Wheelchair Accessible</option>
+                    <option value="Child-Friendly">Child-Friendly</option>
+                    <option value="Dog-Friendly">Dog-Friendly</option>
+                    <option value="Permit Required">Permit Required</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="photos" name="photos" placeholder="Photo links (optional)">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="notes" name="notes" placeholder="User Notes">
+            </div>
+
+            <button type="submit" class="btn">Submit</button>
+        </div>
+    </form>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+    <script>
+        function validateForm() {
+
+            const gpsPattern = /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/;
+            const numberPattern = /^\d+(\.\d+)?$/;
+            const textPattern = /^[a-zA-Z0-9\s\-]+$/;
+
+            var trailName = document.getElementById("trailName").value.trim();
+            const location = document.getElementById("location").value.trim();
+            const gps = document.getElementById("gps").value.trim();
+            const startEnd = document.getElementById("startEnd").value.trim();
+            const distance = document.getElementById("distance").value.trim();
+            const elevation = document.getElementById("elevation").value.trim();
+            const difficulty = document.getElementById("difficulty").value;
+            const trailType = document.getElementById("trailType").value;
+            const estimatedTime = document.getElementById("estimatedTime").value.trim();
+            const notes = document.getElementById("notes").value.trim();
+
+            if (trailName === "") {
+                alert("Trail name is required and can only include letters, numbers, spaces, and hyphens.");
+                return false;
+            }
+
+            if (!location || !textPattern.test(location)) {
+                alert("Location is required and must be alphanumeric with spaces or hyphens.");
+                return false;
+            }
+
+            if (!gps || !gpsPattern.test(gps)) {
+                alert("Please enter valid GPS coordinates in the format: 12.3456, -78.9012");
+                return false;
+            }
+
+            if (startEnd && !textPattern.test(startEnd)) {
+                alert("Trail start/end point can only include letters, numbers, spaces, and hyphens.");
+                return false;
+            }
+
+            if (!distance || !numberPattern.test(distance) || parseFloat(distance) <= 0) {
+                alert("Distance is required and must be a positive number.");
+                return false;
+            }
+
+            if (!elevation || isNaN(elevation)) {
+                alert("Elevation gain is required and must be a number.");
+                return false;
+            }
+
+            if (!difficulty) {
+                alert("Please select a difficulty level.");
+                return false;
+            }
+
+            if (!trailType) {
+                alert("Please select a trail type.");
+                return false;
+            }
+
+            if (!estimatedTime || isNaN(estimatedTime) || parseFloat(estimatedTime) <= 0) {
+                alert("Estimated time must be a positive number.");
+                return false;
+            }
+
+            if (notes && !/^[a-zA-Z0-9\s.,\-]*$/.test(notes)) {
+                alert("User notes may contain letters, numbers, spaces, full stops, commas, and hyphens.");
+                return false;
+            }
+
+            return true;
+
+            
+        }
+
+        const now = new Date();
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const day = String(now.getDate()).padStart(2, '0');
+
+            const formattedDate = `${year}-${month}-${day}`;
+            document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+
+    </script>
+
+
+</body>
+
+</html>

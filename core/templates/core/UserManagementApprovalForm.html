@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User Management Form</title>
+    <link rel="stylesheet"  href="{% static 'core/chikne.css' %}" type="text/css">
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+    </video>
+
+    <div class="wrapper">
+
+        <h1>User Management Form</h1>
+        <strong>Please fill out the form below for moderating a user account</strong>
+
+        <form method="POST" action="{% url 'AdminTrailApprovalForms' %}">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <input type="text" id="username" name="username" placeholder="Username (required)">
+            </div>
+
+            <label>User Status:</label><br>
+            <input type="radio" id="Active" name="UserStatus" value="Active" required>
+            <label for="Active">Active</label><br>
+            <input type="radio" id="Suspended" name="UserStatus" value="Suspended">
+            <label for="Suspended">Suspended</label><br>
+            <input type="radio" id="Banned" name="UserStatus" value="Banned">
+            <label for="Banned">Banned</label><br><br>
+
+            <label for="Reason">Reason for Suspension/Ban:</label><br>
+            <textarea id="Reason" name="Reason" rows="7" cols="30"
+                placeholder="Type your reason here"></textarea><br><br>
+
+            <label for="AdminNotes">Admin Notes:</label><br>
+            <textarea id="AdminNotes" name="AdminNotes" rows="7" cols="30"
+                placeholder="Type your notes here"></textarea><br><br>
+
+            <button type="submit" class="btn">Submit</button><br><br>
+            <a href="{% url 'Adminlogin' %}" class="btn">Log Off</a>
+        </form>
+
+    </div>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", function (event) {
+            const username = form.querySelector("input[placeholder='Username (required)']").value.trim();
+            const statusRadios = form.querySelectorAll("input[name='UserStatus']");
+            const reason = form.querySelector("#Reason").value.trim();
+            const adminNotes = form.querySelector("#AdminNotes").value.trim();
+
+
+            if (username === "") {
+                alert("Please enter a username.");
+                event.preventDefault();
+                return;
+            }
+
+
+            let selectedStatus = null;
+            statusRadios.forEach((radio) => {
+                if (radio.checked) selectedStatus = radio.value;
+            });
+
+            if (!selectedStatus) {
+                alert("Please select a user status.");
+                event.preventDefault();
+                return;
+            }
+
+            if ((selectedStatus === "Suspended" || selectedStatus === "Banned") && reason === "") {
+                alert("Please enter a reason for suspension or ban.");
+                event.preventDefault();
+                return;
+            }
+
+
+        });
+    });
+
+</script>
+
+</html>

@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trail Information</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+    <script src="https://kit.fontawesome.com/008f19085a.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/2266-157183287.mp4' %}" type="video/mp4">
+
+
+    </video>
+
+    <div class="wrapper">
+
+        <h1>Trail Related Forms:</h1>
+
+        <a href="{% url 'submit_trail' %}">
+            <button type="submit" class="btn">Trail Submission</button>
+        </a>
+
+        <br>
+        <br>
+
+        <a href="{% url 'TrailReview' %}">
+            <button type="submit" class="btn">Trail Review</button>
+        </a>
+
+        <br>
+        <br>
+
+        <a href="{% url 'trail_search' %}">
+            <button type="submit" class="btn">Trail Search & Filtering Form</button>
+        </a>
+
+        <br>
+        <br>
+
+        <a href="{% url 'CommentForm' %}">
+            <button type="submit" class="btn">Comment Form</button>
+        </a>
+
+        <br>
+        <br>
+
+
+        <a href="{% url 'index' %}">
+            <button type="submit" class="btn">Log Off</button>
+        </a>
+
+    </div>
+
+
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+    <div class="top-right-buttons">
+
+        <a href="{% url 'UserProfileForm' %}">
+
+            <i class="fa-regular fa-circle-user" title="Login"></i>
+
+        </a>
+
+    </div>
+
+</body>
+
+<script>
+    const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(now.getDate()).padStart(2, '0');
+
+        const formattedDate = `${year}-${month}-${day}`;
+        document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+</script>
+
+</html>

@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'core/chikne.css' %}">
+    <link rel="icon" href="{% static 'core/clipart20774.png' %}" type="image/png">
+</head>
+
+<body>
+
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+
+    </video>
+
+    <div class="wrapper">
+
+        <h1>Admin Login</h1>
+
+        <form id="AdminLoginForm" method="post" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <input type="text" id="username" name="username" placeholder="Enter your Username or Email">
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" name="password" placeholder="Enter your Password">
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+        </form>
+    </div>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+    <script>
+        document.getElementById("AdminLoginForm").addEventListener("submit", function (e) {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (!username || !password) {
+                alert("Please enter both username and password");
+                e.preventDefault();
+            }
+        });
+
+        const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+    const day = String(now.getDate()).padStart(2, '0');
+
+    const formattedDate = `${year}-${month}-${day}`;
+    document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+    </script>
+
+</body>
+
+</html>

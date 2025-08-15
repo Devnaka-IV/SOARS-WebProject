@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        User Registration Form
+    </title>
+    <link rel="stylesheet" href="{% static 'core/chikne.css' %}" type="text/css">
+</head>
+
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+
+        <source src="{% static 'core/50105-459915564_medium.mp4' %}" type="video/mp4">
+
+
+    </video>
+
+    <div class="wrapper">
+        <header>
+            <h1>User Registration Form
+            </h1>
+        </header>
+
+        <form method="post" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                <br>
+                <label for="{{ form.password1.id_for_label }}">Password</label>
+                {{ form.password1 }}
+                <br>
+                <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                {{ form.password2 }}
+                <br>
+            </div>
+
+            {% if form.errors %}
+            <div class="error-box">
+                {% for field in form %}
+                {% for error in field.errors %}
+                <p>{{ error }}</p>
+                {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+
+
+    </div>
+
+    <div class="bottom-left-buttons">
+
+        <div id="serverDate">Server date: Loading...</div>
+
+    </div>
+
+    <div class="top-center-link">
+
+        <a href="{% url 'index' %}">S O A R S</a>
+
+    </div>
+
+    <script>
+
+        function validateForm() {
+            var Username = document.getElementById("id_username").value.trim();
+            var Password = document.getElementById("id_password1").value.trim();
+            var ConfirmPassword = document.getElementById("id_password2").value.trim();
+
+            var EmailPattern = /^[A-Za-z\._\-0-9]*[@][A-Za-z]*[\.][a-z]{2,4}$/;
+            var PwUpperCase = /[A-Z]/;
+            var PwLowerCase = /[a-z]/;
+            var PwNumber = /[0-9]/;
+            var PwSpecialChar = /[!@#$%^()-]/;
+            var PwNoSpaces = /\s/;
+
+
+            if (!EmailPattern.test(Username)) {
+                alert("Please enter  username or email address.");
+                document.getElementById("id_username").focus();
+                return false;
+            }
+
+            if (Username == "") {
+                alert("Please enter  username or email address.");
+                document.getElementById("id_username").focus();
+                return false;
+            }
+
+
+            if (Password == "") {
+                alert("Please enter a password.");
+                document.getElementById("id_password1").focus();
+                return false;
+            }
+            if (Password.length < 10) {
+                alert("Password must be minimum of 10 characters.");
+                document.getElementById("id_password1").focus();
+                return false;
+            }
+            if (!PwUpperCase.test(Password) || !PwLowerCase.test(Password) || !PwNumber.test(Password) || !PwSpecialChar.test(Password) || PwNoSpaces.test(Password)) {
+                alert("Password must contain at least 1 uppercase letter, lowercase letter, number, special character and no spaces.");
+                document.getElementById("id_password1").focus();
+                return false;
+            }
+
+
+            if (ConfirmPassword == "") {
+                alert("Please enter your confirmed password.");
+                document.getElementById("id_password2").focus();
+                return false;
+            }
+
+            if (Password !== ConfirmPassword) {
+                alert("Passwords do not match,Please re-enter your password.");
+                document.getElementById("id_password2").focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(now.getDate()).padStart(2, '0');
+
+        const formattedDate = `${year}-${month}-${day}`;
+        document.getElementById("serverDate").innerText = "Server date: " + formattedDate;
+    </script>
+
+</body>
+
+</html>
